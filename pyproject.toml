@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "synthetic-seed"
+version = "0.1.0"
+description = "Schema-driven deterministic local test data & adversarial edge-case generator."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Amit Kumar Gupta" },
+]
+keywords = [
+    "testing",
+    "synthetic-data",
+    "openapi",
+    "json-schema",
+    "sql",
+    "pydantic",
+    "pytest",
+    "playwright",
+    "adversarial-testing",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "pydantic>=2.10.0",
+    "pyyaml>=6.0.2",
+    "rich>=13.9.0",
+    "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pip-audit>=2.7.0",
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+synthetic-seed = "synthetic_seed.cli:app"
+
+[project.entry-points.pytest11]
+synthetic_seed = "synthetic_seed.pytest_plugin"
+
+[project.urls]
+Homepage = "https://github.com/yoursamitgupta/synthetic-seed"
+Repository = "https://github.com/yoursamitgupta/synthetic-seed"
+Documentation = "https://github.com/yoursamitgupta/synthetic-seed#readme"
+Issues = "https://github.com/yoursamitgupta/synthetic-seed/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/synthetic_seed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -16,4 +16,4 @@
 
 ## Reporting a Vulnerability
 
-Please email security reports privately to **security@amitgupta.dev** with reproduction details and `synthetic-seed --version`.
+Please email security reports privately to **amitgupta.tci@gmail.com** with reproduction details and `synthetic-seed --version`.
